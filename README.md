@@ -1,5 +1,7 @@
 # Data warehouse hospitalario en Azure
 
-`Terraform/` contiene la infraestructura de Azure SQL Database y Azure Data Factory. Los archivos `1_bronze.sql`, `2_silver.sql` y `3_gold.sql` definen las capas del almacén. `arm_template.zip` contiene las plantillas ARM de Data Factory.
+`Terraform/` contiene la infraestructura de Azure SQL Database y Azure Data Factory. Los archivos `1_bronze.sql`, `2_silver.sql` y `3_gold.sql` definen las capas del almacén. Los scripts del 4 al 7 cargan datos ficticios de clase. `arm_template.zip` contiene las plantillas ARM de Data Factory.
 
-Terraform requiere Azure CLI, PowerShell y `sqlcmd`. Para ejecutar la carga inicial, copia los archivos locales `4_insert_bronze_patients.sql`, `5_insert_bronze_admissions.sql`, `6_insert_bronze_diagnoses.sql` y `7_insert_bronze_billing.sql` a `Terraform/sql/`. Proporciona la contraseña de SQL mediante la variable de entorno `TF_VAR_sql_admin_password` y ejecuta Terraform desde `Terraform/`.
+Para desplegar el proyecto se requiere Terraform 1.5 o posterior, Azure CLI, PowerShell y `sqlcmd`. Inicia sesión con `az login`, configura la variable de entorno `TF_VAR_sql_admin_password` y ejecuta `terraform init` y `terraform plan` desde `Terraform/`. Revisa el plan antes de ejecutar `terraform apply`.
+
+La carga inicial crea las tablas y carga los datos de ejemplo. Volver a ejecutar la carga elimina y recrea las tablas.

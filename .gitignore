@@ -7,10 +7,3 @@
 *.tfplan
 crash.log
 crash.*.log
-
-# Datos locales de carga e informe con capturas de Azure
-/Terraform/sql/4_insert_bronze_patients.sql
-/Terraform/sql/5_insert_bronze_admissions.sql
-/Terraform/sql/6_insert_bronze_diagnoses.sql
-/Terraform/sql/7_insert_bronze_billing.sql
-/Lucia Escobar-Gherald Rivera.docx
